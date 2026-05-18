@@ -35,6 +35,12 @@ class DashboardPanelProvider extends PanelProvider
             ->pages([
                 Dashboard::class,
             ])
+            ->navigationGroups([
+                'Vendas',
+                'Gerenciamento',
+                'Sistema',
+            ])
+            ->collapsibleNavigationGroups(false)
             ->login()
             ->discoverWidgets(in: app_path('Filament/Dashboard/Widgets'), for: 'App\Filament\Dashboard\Widgets')
             ->widgets([

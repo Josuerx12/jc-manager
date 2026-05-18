@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Filament\Dashboard\Resources\Services;
+
+use App\Filament\Dashboard\Resources\Services\Pages\CreateService;
+use App\Filament\Dashboard\Resources\Services\Pages\EditService;
+use App\Filament\Dashboard\Resources\Services\Pages\ListServices;
+use App\Filament\Dashboard\Resources\Services\Schemas\ServiceForm;
+use App\Filament\Dashboard\Resources\Services\Tables\ServicesTable;
+use App\Models\Service;
+use BackedEnum;
+use Filament\Resources\Resource;
+use Filament\Schemas\Schema;
+use Filament\Support\Icons\Heroicon;
+use Filament\Tables\Table;
+use UnitEnum;
+
+class ServiceResource extends Resource
+{
+    protected static ?string $model = Service::class;
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::WrenchScrewdriver;
+
+    protected static ?string $recordTitleAttribute = 'Serviço';
+    protected static ?string $modelLabel = 'Serviço';
+    protected static ?string $pluralModelLabel = 'Serviços';
+    protected static string|UnitEnum|null $navigationGroup = 'Gerenciamento';
+
+    public static function form(Schema $schema): Schema
+    {
+        return ServiceForm::configure($schema);
+    }
+
+    public static function table(Table $table): Table
+    {
+        return ServicesTable::configure($table);
+    }
+
+    public static function getRelations(): array
+    {
+        return [
+            //
+        ];
+    }
+
+    public static function getPages(): array
+    {
+        return [
+            'index' => ListServices::route('/'),
+            'create' => CreateService::route('/create'),
+            'edit' => EditService::route('/{record}/edit'),
+        ];
+    }
+}
