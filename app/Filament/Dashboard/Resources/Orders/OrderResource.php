@@ -21,7 +21,7 @@ class OrderResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::DocumentText;
 
-    protected static ?string $recordTitleAttribute = 'Orçamento';
+    protected static ?string $recordTitleAttribute = 'id';
     protected static ?string $modelLabel = 'Orçamento';
     protected static ?string $pluralModelLabel = 'Orçamentos';
     protected static string|UnitEnum|null $navigationGroup = 'Vendas';

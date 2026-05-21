@@ -2,6 +2,11 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Dashboard\Widgets\BusinessOverview;
+use App\Filament\Dashboard\Widgets\ContactsTrendChart;
+use App\Filament\Dashboard\Widgets\LatestContactRequests;
+use App\Filament\Dashboard\Widgets\OrdersRevenueChart;
+use App\Filament\Dashboard\Widgets\OrdersStatusChart;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -10,8 +15,6 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
-use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
@@ -44,8 +47,11 @@ class DashboardPanelProvider extends PanelProvider
             ->login()
             ->discoverWidgets(in: app_path('Filament/Dashboard/Widgets'), for: 'App\Filament\Dashboard\Widgets')
             ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
+                BusinessOverview::class,
+                OrdersRevenueChart::class,
+                ContactsTrendChart::class,
+                OrdersStatusChart::class,
+                LatestContactRequests::class,
             ])
             ->middleware([
                 EncryptCookies::class,

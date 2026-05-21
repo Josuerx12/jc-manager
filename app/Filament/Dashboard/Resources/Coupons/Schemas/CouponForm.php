@@ -19,10 +19,11 @@ class CouponForm
                     ->unique(table: 'coupons', column: 'code', ignoreRecord: true)
                     ->maxLength(255),
                 TextInput::make('discount_amount')
-                    ->label('Desconto em %')
+                    ->label('Desconto (%)')
                     ->required()
                     ->numeric()
                     ->minValue(0)
+                    ->maxValue(100)
                     ->step(0.01),
                 DateTimePicker::make('expires_at')
                     ->label('Data de expiração')

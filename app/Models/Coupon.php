@@ -15,15 +15,19 @@ class Coupon extends Model
         'expires_at',
     ];
 
-    protected $dates = ['expires_at'];
-
     protected $casts = [
         'id' => 'string',
         'discount_amount' => 'decimal:2',
+        'expires_at' => 'date',
     ];
 
-    public function isValid()
+    public function isValid(): bool
     {
-        return $this->expires_at->isFuture();
+        return $this->expires_at?->isFuture() ?? false;
+    }
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
     }
 }

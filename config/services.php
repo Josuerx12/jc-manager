@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'jcdev' => [
+        'email' => env('JCDEV_CONTACT_EMAIL', 'contato@jcdev.com.br'),
+        'whatsapp_url' => env('JCDEV_WHATSAPP_URL'),
+    ],
+
 ];
